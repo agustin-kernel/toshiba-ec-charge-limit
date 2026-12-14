@@ -1,0 +1,11 @@
+[Unit]
+Description=Enable Toshiba Eco Charge Mode (80%% hardware battery charge limit)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/toshiba-charge-limit eco --force
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
